@@ -4,6 +4,8 @@
 
 ## [未发布]
 
+## [0.10.0] - 2026-11-29
+
 ### 新增
 
 - 播放页「⋯ › 画面布局」：选「填充屏幕」后视频等比放大铺满屏幕，不再留黑边，边缘会裁掉一些（横拍的剧竖着看时仍完整显示，免得只剩中间一小块）；iPhone 竖屏时底部的「选集」半透明地叠在画面上。选一次以后换集、重开 App 都记得，默认还是「完整显示」
@@ -122,7 +124,8 @@
 - AirPlay 只能屏幕镜像
 - 第一次启动要注册匿名设备，网络慢时列表可能要等十几秒才出来；之后启动会先显示缓存
 
-[未发布]: https://github.com/kadaliao/kaixinguo-ios/compare/v0.9.2...HEAD
+[未发布]: https://github.com/kadaliao/kaixinguo-ios/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/kadaliao/kaixinguo-ios/compare/v0.9.2...v0.10.0
 [0.9.2]: https://github.com/kadaliao/kaixinguo-ios/compare/v0.9.1...v0.9.2
 [0.9.1]: https://github.com/kadaliao/kaixinguo-ios/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/kadaliao/kaixinguo-ios/compare/v0.8.0...v0.9.0
