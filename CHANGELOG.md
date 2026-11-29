@@ -4,6 +4,8 @@
 
 ## [未发布]
 
+## [0.10.1] - 2026-11-29
+
 ### 修复
 
 - 首页上的一些短剧（多是漫剧，比如「皓首问道之百岁登仙路」）用完整剧名搜不到，只显示「没有找到」：红果搜索的「剧集」分类里压根没有这些剧。现在「剧集」里搜不到时，会再去「综合」里找
@@ -129,7 +131,8 @@
 - AirPlay 只能屏幕镜像
 - 第一次启动要注册匿名设备，网络慢时列表可能要等十几秒才出来；之后启动会先显示缓存
 
-[未发布]: https://github.com/kadaliao/kaixinguo-ios/compare/v0.10.0...HEAD
+[未发布]: https://github.com/kadaliao/kaixinguo-ios/compare/v0.10.1...HEAD
+[0.10.1]: https://github.com/kadaliao/kaixinguo-ios/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/kadaliao/kaixinguo-ios/compare/v0.9.2...v0.10.0
 [0.9.2]: https://github.com/kadaliao/kaixinguo-ios/compare/v0.9.1...v0.9.2
 [0.9.1]: https://github.com/kadaliao/kaixinguo-ios/compare/v0.9.0...v0.9.1
