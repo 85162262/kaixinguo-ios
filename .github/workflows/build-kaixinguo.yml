@@ -1,0 +1,73 @@
+name: Build 开心果 0.10.1
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          swift --version
+
+      - name: Install XcodeGen
+        run: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+          xcodegen --version
+
+      - name: Generate Xcode project
+        run: |
+          xcodegen generate
+          ls -la Kaixinguo.xcodeproj
+
+      - name: Build unsigned app
+        run: |
+          set -o pipefail
+          rm -rf build
+          xcodebuild -project Kaixinguo.xcodeproj -scheme Kaixinguo \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" build 2>&1 | tee build.log | tail -n 80
+
+      - name: Surface compile errors
+        if: always()
+        run: grep -E ": error: " build.log | head -n 80 || true
+
+      - name: Package unsigned IPA
+        run: |
+          set -euo pipefail
+          APP="$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name 'Kaixinguo.app' | head -n1)"
+          test -n "$APP"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist"
+          rm -rf stage
+          mkdir -p stage/Payload
+          cp -R "$APP" stage/Payload/
+          cd stage
+          zip -qry ../Kaixinguo-0.10.1-unsigned.ipa Payload
+          ls -lh ../Kaixinguo-0.10.1-unsigned.ipa
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kaixinguo-0.10.1-unsigned
+          path: Kaixinguo-0.10.1-unsigned.ipa
+          if-no-files-found: error
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kaixinguo-build-log
+          path: build.log
+          if-no-files-found: ignore
