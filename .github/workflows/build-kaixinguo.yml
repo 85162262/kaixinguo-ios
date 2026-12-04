@@ -1,6 +1,8 @@
 name: Build 开心果 0.10.1
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 jobs:
