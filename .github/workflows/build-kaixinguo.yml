@@ -42,7 +42,8 @@ jobs:
 
       - name: Surface compile errors
         if: always()
-        run: grep -E ": error: " build.log | head -n 80 || true
+        run: |
+          grep -E ": error: " build.log | head -n 80 || true
 
       - name: Package unsigned IPA
         run: |
